@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GlowFit • Priss</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="area-decorativa">
+        <ul class="circulos-fondo">
+            <li></li><li></li><li></li><li></li><li></li>
+        </ul>
+    </div>
+
+    <div id="app-wrapper">
+        
+        <header class="app-header">
+            <div class="header-top">
+                <div>
+                    <p class="saludo">¡Hola, Priss!</p>
+                    <h1>Tu Brillo Diario</h1>
+                    <p id="day-focus" class="day-focus-badge">Cargando enfoque...</p>
+                </div>
+                <div class="user-avatar"><span>P🌟</span></div>
+            </div>
+            
+            <nav class="days-nav">
+                <button class="day-btn" data-day="Lunes"><span>Lun</span></button>
+                <button class="day-btn" data-day="Martes"><span>Mar</span></button>
+                <button class="day-btn" data-day="Miercoles"><span>Mié</span></button>
+                <button class="day-btn" data-day="Jueves"><span>Jue</span></button>
+                <button class="day-btn" data-day="Viernes"><span>Vie</span></button>
+            </nav>
+        </header>
+
+        <main id="routine-container" class="scrollable-area"></main>
+
+        <div id="timer-widget" class="timer-widget hidden">
+            <div class="timer-content">
+                <div class="pulse-ring"></div>
+                <i class="fa-solid fa-stopwatch clock-icon"></i>
+                <span id="time-display">01:00</span>
+                <button id="close-timer" class="icon-btn-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        </div>
+
+        <button id="add-exercise-btn" class="fab-btn"><i class="fa-solid fa-plus"></i></button>
+
+        <div id="custom-modal" class="modal-overlay hidden">
+            <div class="modal-container">
+                <div class="modal-header">
+                    <h3>Nuevo Ejercicio</h3>
+                    <button id="close-modal-btn" class="icon-btn-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label>Nombre del ejercicio</label>
+                        <input type="text" id="mod-nombre" placeholder="Ej. Peso Muerto">
+                    </div>
+                    <div class="input-group">
+                        <label>Explicación / Tips</label>
+                        <input type="text" id="mod-explicacion" placeholder="Ej. Mantén la espalda recta...">
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Series</label>
+                            <input type="number" id="mod-series" placeholder="4">
+                        </div>
+                        <div class="input-group">
+                            <label>Reps</label>
+                            <input type="number" id="mod-reps" placeholder="12">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Descanso (segundos)</label>
+                        <input type="number" id="mod-descanso" placeholder="60">
+                    </div>
+                    <div class="input-group">
+                        <label>URL Video (Opcional)</label>
+                        <input type="text" id="mod-video" placeholder="Enlace del video .mp4">
+                    </div>
+                    <button id="save-btn" class="btn-guardar">Agregar a la rutina</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="details-modal" class="modal-overlay hidden">
+            <div class="modal-container details-container">
+                <div class="modal-header">
+                    <h3 id="det-title">Nombre Ejercicio</h3>
+                    <button id="close-details-btn" class="icon-btn-close"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div id="det-video-container" class="det-video-box">
+                        </div>
+                    <div class="det-info-box">
+                        <h4><i class="fa-solid fa-lightbulb" style="color: #f1c40f;"></i> Cómo hacerlo:</h4>
+                        <p id="det-desc">Explicación del ejercicio...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="app.js"></script>
+</body>
+</html>
